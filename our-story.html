@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Story — Illinois Meats</title>
+<meta name="description" content="Three generations of one family, one stretch of Illinois prairie, and cattle that never leave the grass." />
+
+<!-- Direction A · Editorial Heritage -->
+<!-- NOTE: the hero image is a placeholder steak shot standing in for future farm/herd
+     photography. Swap images/porterhouse.png for a prairie/herd photo when available. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --ink:#1c261e; --ink-deep:#141d16; --ink-soft:#26342a;
+    --cream:#f6f1e6; --paper:#ece3d2; --paper-dim:#e2d7c1;
+    --tan:#c9b486; --tan-deep:#a8915f;
+    --sage:#7d9362; --sage-deep:#5f7548;
+    --rust:#9c5a3c;
+    --line:rgba(246,241,230,0.16); --line-dark:rgba(28,38,30,0.14);
+    --display:"Cormorant Garamond", Georgia, serif;
+    --body:"EB Garamond", Georgia, serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--ink); color:var(--cream); font-family:var(--body); font-size:17px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+  img{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  h1,h2,h3{margin:0; font-family:var(--display); letter-spacing:-0.01em;}
+  .wrap{max-width:1440px; margin:0 auto;}
+  .eyebrow{font:500 13px/1 var(--mono); letter-spacing:0.22em; text-transform:uppercase; color:var(--tan);}
+
+  /* NAV */
+  header{position:sticky; top:0; z-index:50; background:rgba(28,38,30,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:22px 56px;}
+  .wordmark{font:600 24px/1 var(--display); letter-spacing:0.34em; text-transform:uppercase;}
+  .nav-links{display:flex; gap:30px; align-items:center;}
+  .nav-links a.link{font:500 14px/1 var(--mono); letter-spacing:0.08em; text-transform:uppercase; color:rgba(246,241,230,0.7); transition:color .15s ease;}
+  .nav-links a.link:hover, .nav-links a.link[aria-current]{color:var(--cream);}
+  .nav-cta{border:1px solid var(--tan); color:var(--tan); padding:9px 16px; font:500 14px/1 var(--mono); letter-spacing:0.08em; text-transform:uppercase; transition:background .15s ease,color .15s ease;}
+  .nav-cta:hover{background:var(--tan); color:var(--ink-deep);}
+  .hamburger{display:none; background:none; border:0; cursor:pointer; padding:8px; font-size:22px; color:var(--cream);}
+
+  /* HERO */
+  .hero{position:relative;}
+  .hero-img{width:100%; height:620px; object-fit:cover; filter:saturate(1.02);}
+  .hero-overlay{position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,29,22,0.55) 0%, rgba(20,29,22,0.4) 45%, rgba(20,29,22,0.86) 100%);}
+  .hero-content{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 80px;}
+  .hero-content h1{margin:26px 0 0; font:500 clamp(44px,8vw,88px)/0.98 var(--display); max-width:880px;}
+  .hero-content p{margin:26px 0 0; font:400 21px/1.5 var(--body); color:rgba(246,241,230,0.82); max-width:540px;}
+  .hero-cta{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap; justify-content:center;}
+  .btn{font:500 14px/1 var(--mono); letter-spacing:0.14em; text-transform:uppercase; padding:15px 30px; cursor:pointer; transition:background .15s ease,color .15s ease;}
+  .btn-tan{background:var(--tan); color:var(--ink-deep);}
+  .btn-tan:hover{background:#b8a173;}
+  .btn-outline{border:1px solid rgba(246,241,230,0.5); color:var(--cream);}
+  .btn-outline:hover{background:rgba(246,241,230,0.12);}
+
+  /* STORY (light) */
+  .story{background:var(--paper); color:var(--ink); padding:96px 56px;}
+  .story-head{text-align:center; max-width:760px; margin:0 auto;}
+  .story-head .eyebrow{color:var(--sage-deep);}
+  .story-head h2{margin:20px 0 0; font:500 clamp(34px,5vw,56px)/1.05 var(--display);}
+  .story-cols{display:grid; grid-template-columns:repeat(3,1fr); margin-top:72px; border-top:1px solid var(--line-dark);}
+  .story-col{padding:40px 36px; border-right:1px solid var(--line-dark);}
+  .story-col:last-child{border-right:none;}
+  .story-col .num{font:500 13px/1 var(--mono); letter-spacing:0.2em; color:var(--sage-deep);}
+  .story-col h3{margin:20px 0 14px; font:500 31px/1.1 var(--display);}
+  .story-col p{margin:0; font:400 17px/1.6 var(--body); color:rgba(28,38,30,0.74);}
+
+  /* FEATURED CUTS (dark) */
+  .cuts-sec{background:var(--ink); padding:96px 56px;}
+  .cuts-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:48px; flex-wrap:wrap;}
+  .cuts-head h2{font:500 clamp(34px,5vw,56px)/1 var(--display);}
+  .cuts-head .viewall{font:500 14px/1 var(--mono); letter-spacing:0.1em; text-transform:uppercase; color:var(--tan); border-bottom:1px solid var(--tan); padding-bottom:4px;}
+  .cuts{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .cut{border:1px solid var(--line); padding:14px 14px 22px; transition:transform .15s ease, border-color .15s ease;}
+  .cut:hover{transform:translateY(-4px); border-color:rgba(201,180,134,0.5);}
+  .cut-img{width:100%; height:210px; object-fit:cover;}
+  .cut-row{display:flex; justify-content:space-between; align-items:baseline; margin-top:20px; gap:10px;}
+  .cut-row h3{font:500 26px/1 var(--display);}
+  .cut-price{font:500 18px/1 var(--mono); color:var(--tan); white-space:nowrap;}
+  .cut-unit{font:400 13px/1 var(--mono); letter-spacing:0.08em; text-transform:uppercase; color:rgba(246,241,230,0.5); margin-top:10px;}
+  .share-art{height:210px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:6px; color:var(--cream); background:repeating-linear-gradient(45deg, var(--ink-soft) 0, var(--ink-soft) 12px, #2c3a30 12px, #2c3a30 24px);}
+  .share-art .s-k{font:500 30px/1 var(--display);} .share-art .s-sub{font:500 11px/1.4 var(--mono); letter-spacing:0.12em; text-transform:uppercase; color:var(--tan);}
+
+  /* TESTIMONIAL */
+  .quote{background:var(--paper); color:var(--ink); padding:110px 56px; text-align:center;}
+  .quote .stars{font:500 16px/1 var(--mono); letter-spacing:0.2em; color:var(--sage-deep);}
+  .quote blockquote{margin:32px auto 0; font:400 italic clamp(28px,4vw,42px)/1.3 var(--display); max-width:900px;}
+  .quote .who{margin-top:34px; font:500 14px/1 var(--mono); letter-spacing:0.12em; text-transform:uppercase; color:rgba(28,38,30,0.6);}
+
+  /* FOOTER */
+  footer{background:var(--ink-deep); padding:56px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; border-top:1px solid var(--line);}
+  footer .wordmark{font:600 22px/1 var(--display); letter-spacing:0.3em; text-transform:uppercase;}
+  .foot-links{display:flex; gap:24px;}
+  .foot-links a{font:500 13px/1 var(--mono); letter-spacing:0.08em; text-transform:uppercase; color:rgba(246,241,230,0.7); transition:color .15s ease;}
+  .foot-links a:hover{color:var(--cream);}
+  footer .tag{font:400 13px/1 var(--mono); letter-spacing:0.08em; color:rgba(246,241,230,0.5);}
+
+  @media (max-width:1024px){
+    .nav{padding:18px 28px;} .story,.cuts-sec{padding:72px 28px;}
+    .cuts{grid-template-columns:repeat(2,1fr);}
+    .story-cols{grid-template-columns:1fr;}
+    .story-col{border-right:none; border-bottom:1px solid var(--line-dark);}
+  }
+  @media (max-width:768px){
+    .hamburger{display:block;}
+    .nav-links{position:absolute; top:100%; right:0; left:0; flex-direction:column; align-items:flex-start; gap:18px; background:var(--ink); border-bottom:1px solid var(--line); padding:22px 28px; display:none;}
+    .nav-links.open{display:flex;}
+    .hero-img{height:520px;} .quote{padding:72px 28px;} footer{padding:36px 28px;}
+  }
+  @media (max-width:560px){ .cuts{grid-template-columns:1fr;} .hero-cta{flex-direction:column;} .hero-cta .btn{width:100%; text-align:center;} }
+</style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="nav wrap">
+      <a href="index.html" class="wordmark">Illinois&nbsp;Meats</a>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false" onclick="(function(b){var m=document.getElementById('menu');var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);})(this)">☰</button>
+      <nav id="menu" class="nav-links">
+        <a class="link" href="index.html">Home</a>
+        <a class="link" href="our-story.html" aria-current="page">Our Story</a>
+        <a class="link" href="shop.html">Shop</a>
+        <a class="nav-cta" href="shop.html">Shop →</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-img" src="images/porterhouse.png" alt="Grass-fed beef from Illinois Meats" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="eyebrow">Est. 1962 · Knox County, Illinois</div>
+      <h1>Grass-fed beef,<br>raised the slow way.</h1>
+      <p>Three generations of one family, one stretch of prairie, and cattle that never leave the grass.</p>
+      <div class="hero-cta">
+        <a class="btn btn-tan" href="shop.html">Shop the cuts</a>
+        <a class="btn btn-outline" href="#story">Our story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="story-head">
+        <div class="eyebrow">How we raise them</div>
+        <h2>Nothing fancy. Just done right, every single day.</h2>
+      </div>
+      <div class="story-cols">
+        <div class="story-col">
+          <div class="num">01</div>
+          <h3>Grass-fed &amp; finished</h3>
+          <p>Our cattle never see a feedlot. They graze open Illinois prairie their whole lives, finished on grass alone — the way it was meant to be.</p>
+        </div>
+        <div class="story-col">
+          <div class="num">02</div>
+          <h3>Rotational grazing</h3>
+          <p>We move the herd to fresh paddocks daily. The land rests, the soil deepens, and the grass comes back richer every season.</p>
+        </div>
+        <div class="story-col">
+          <div class="num">03</div>
+          <h3>Raised humanely</h3>
+          <p>Low-stress handling, room to roam, and no hormones or routine antibiotics. We know every animal by sight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CUTS -->
+  <section class="cuts-sec">
+    <div class="wrap">
+      <div class="cuts-head">
+        <div>
+          <div class="eyebrow">From our farm to your table</div>
+          <h2 style="margin-top:18px;">A few of our cuts</h2>
+        </div>
+        <a class="viewall" href="shop.html">View all cuts →</a>
+      </div>
+      <div class="cuts">
+        <article class="cut">
+          <img class="cut-img" src="images/ribeye.png" alt="Grass-fed boneless ribeye steak" />
+          <div class="cut-row"><h3>Ribeye</h3><span class="cut-price">$28</span></div>
+          <div class="cut-unit">Per lb</div>
+        </article>
+        <article class="cut">
+          <img class="cut-img" src="images/ny-strip.png" alt="Grass-fed New York strip steak" />
+          <div class="cut-row"><h3>New York Strip</h3><span class="cut-price">$26</span></div>
+          <div class="cut-unit">Per lb</div>
+        </article>
+        <article class="cut">
+          <img class="cut-img" src="images/tenderloin.png" alt="Grass-fed beef tenderloin filet" />
+          <div class="cut-row"><h3>Tenderloin</h3><span class="cut-price">$38</span></div>
+          <div class="cut-unit">Per lb</div>
+        </article>
+        <article class="cut">
+          <div class="share-art">
+            <div class="s-k">The Share</div>
+            <div class="s-sub">~110 lb · curated mix</div>
+          </div>
+          <div class="cut-row"><h3>Quarter Share</h3><span class="cut-price">$995</span></div>
+          <div class="cut-unit">~110 lb</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="quote">
+    <div class="wrap">
+      <div class="stars">★★★★★</div>
+      <blockquote>“You can taste the difference the grass makes. We've been ordering a quarter share every spring for six years — it's the best beef we've ever had, and we know exactly where it came from.”</blockquote>
+      <div class="who">Dana &amp; Marcus R. · Galesburg, IL</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wordmark">Illinois Meats</div>
+    <nav class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="our-story.html">Our Story</a>
+      <a href="shop.html">Shop</a>
+    </nav>
+    <div class="tag">Family-raised since 1962 · Knox County, IL</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('#menu a').forEach(function(a){
+      a.addEventListener('click', function(){ document.getElementById('menu').classList.remove('open'); });
+    });
+  </script>
+</body>
+</html>

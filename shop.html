@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shop the Cuts — Illinois Meats</title>
+<meta name="description" content="Grass-fed beef sold by the cut or the share. Everything ships frozen, vacuum-sealed, from our Illinois farm." />
+
+<!-- Direction B · Modern Butcher -->
+<!-- NOTE on pricing: Ribeye / Quarter Share prices come from the design handoff.
+     Prices for the other cuts are reasonable PLACEHOLDERS — edit each .price to real numbers.
+     The hero image is a premium steak standing in for future "rancher in the field" photography. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --ink:#1c261e; --ink-deep:#141d16; --ink-soft:#26342a;
+    --cream:#f6f1e6; --paper:#ece3d2; --paper-dim:#e2d7c1;
+    --tan:#c9b486; --tan-deep:#a8915f;
+    --sage:#7d9362; --sage-deep:#5f7548;
+    --rust:#9c5a3c;
+    --line:rgba(246,241,230,0.16); --line-dark:rgba(28,38,30,0.14);
+    --display:"Libre Caslon Display", Georgia, serif;
+    --body:"EB Garamond", Georgia, serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--cream); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+  img{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  h1,h2,h3{margin:0; font-family:var(--display); font-weight:700;}
+  .wrap{max-width:1440px; margin:0 auto;}
+
+  /* NAV */
+  header{position:sticky; top:0; z-index:50;}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 48px; background:var(--ink); color:var(--cream);}
+  .wordmark{font:700 22px/1 var(--display); letter-spacing:0.02em;}
+  .wordmark .dot{color:var(--tan);}
+  .nav-links{display:flex; gap:34px; align-items:center;}
+  .nav-links a.link{font:500 13px/1 var(--mono); letter-spacing:0.1em; text-transform:uppercase; color:rgba(246,241,230,0.78); transition:color .15s ease;}
+  .nav-links a.link:hover, .nav-links a.link[aria-current]{color:var(--cream);}
+  .cart{background:var(--tan); color:var(--ink-deep); padding:9px 15px; font:500 13px/1 var(--mono); letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; border:0; transition:background .15s ease;}
+  .cart:hover{background:#b8a173;}
+  .hamburger{display:none; background:none; border:0; cursor:pointer; padding:8px; font-size:22px; color:var(--cream);}
+
+  /* HERO — asymmetric split */
+  .hero{display:grid; grid-template-columns:1.15fr 0.85fr;}
+  .hero-left{padding:78px 48px 70px; display:flex; flex-direction:column; justify-content:center; border-right:1px solid var(--line-dark);}
+  .hero-eyebrow{display:flex; align-items:center; gap:12px; font:500 13px/1 var(--mono); letter-spacing:0.16em; text-transform:uppercase; color:var(--sage-deep);}
+  .hero-eyebrow .rule{width:28px; height:1px; background:var(--sage-deep);}
+  .hero-left h1{margin:28px 0 0; font:700 clamp(56px,9vw,116px)/0.9 var(--display); letter-spacing:-0.02em;}
+  .hero-left p{margin:32px 0 0; font:400 22px/1.5 var(--body); color:rgba(28,38,30,0.75); max-width:460px;}
+  .hero-actions{display:flex; gap:14px; margin-top:40px; align-items:center; flex-wrap:wrap;}
+  .btn-ink{background:var(--ink); color:var(--cream); padding:16px 32px; font:500 13px/1 var(--mono); letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; transition:background .15s ease;}
+  .btn-ink:hover{background:#0e150f;}
+  .btn-text{font:500 13px/1 var(--mono); letter-spacing:0.1em; text-transform:uppercase; color:var(--ink); border-bottom:1px solid var(--ink); padding-bottom:3px;}
+  .hero-right{position:relative;}
+  .hero-right img{width:100%; height:100%; min-height:620px; object-fit:cover;}
+  .hero-tag{position:absolute; top:28px; right:28px; background:var(--cream); color:var(--ink); padding:12px 16px; font:500 12px/1.5 var(--mono); letter-spacing:0.06em; text-transform:uppercase; max-width:180px;}
+  .hero-tag span{color:var(--sage-deep);}
+
+  /* CUTS — butcher-paper grid */
+  .shop{background:var(--paper); padding:88px 48px;}
+  .shop-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:44px; flex-wrap:wrap;}
+  .shop-head h2{font:700 clamp(40px,6vw,64px)/0.95 var(--display); letter-spacing:-0.01em;}
+  .shop-head p{margin:0; font:400 14px/1.5 var(--body); color:rgba(28,38,30,0.7); max-width:320px; text-align:right;}
+  .cuts{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .cut{background:var(--cream); border:1px solid var(--line-dark); display:flex; flex-direction:column; transition:transform .15s ease, box-shadow .15s ease;}
+  .cut:hover{transform:translateY(-4px); box-shadow:0 16px 34px rgba(20,29,22,0.12);}
+  .cut-img{width:100%; height:220px; object-fit:cover;}
+  .cut-body{padding:22px 24px 24px; display:flex; flex-direction:column; flex:1;}
+  .cut-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .cut-row h3{font:700 32px/1 var(--display);}
+  .price{font:500 15px/1 var(--mono); color:var(--rust); white-space:nowrap;}
+  .cut-desc{margin:14px 0 0; font:400 16px/1.5 var(--body); color:rgba(28,38,30,0.66);}
+  .add{margin-top:18px; background:var(--ink); color:var(--cream); border:0; cursor:pointer; padding:12px 0; text-align:center; font:500 12px/1 var(--mono); letter-spacing:0.1em; text-transform:uppercase; transition:background .15s ease;}
+  .add:hover{background:#0e150f;} .add.added{background:var(--sage-deep);}
+  .share-art{height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:6px; color:var(--cream); background:repeating-linear-gradient(45deg, var(--ink) 0, var(--ink) 12px, var(--ink-soft) 12px, var(--ink-soft) 24px);}
+  .share-art .s-k{font:700 30px/1 var(--display);} .share-art .s-sub{font:500 11px/1.4 var(--mono); letter-spacing:0.12em; text-transform:uppercase; color:var(--tan);}
+
+  /* TESTIMONIALS — two column */
+  .quotes{background:var(--ink); color:var(--cream); padding:88px 48px;}
+  .quotes-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px;}
+  .stars{font:500 15px/1 var(--mono); letter-spacing:0.2em; color:var(--tan);}
+  .quotes blockquote{margin:24px 0 0; font:700 clamp(24px,3vw,32px)/1.32 var(--display);}
+  .quotes .who{margin-top:24px; font:500 13px/1 var(--mono); letter-spacing:0.1em; text-transform:uppercase; color:rgba(246,241,230,0.6);}
+
+  /* FOOTER */
+  footer{background:var(--ink-deep); color:var(--cream); padding:48px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;}
+  footer .wordmark{font:700 22px/1 var(--display);}
+  .foot-links{display:flex; gap:24px;}
+  .foot-links a{font:500 13px/1 var(--mono); letter-spacing:0.08em; text-transform:uppercase; color:rgba(246,241,230,0.7); transition:color .15s ease;}
+  .foot-links a:hover{color:var(--cream);}
+  footer .tag{font:400 13px/1 var(--mono); letter-spacing:0.08em; color:rgba(246,241,230,0.55);}
+
+  @media (max-width:1024px){
+    .nav{padding:18px 28px;} .shop,.quotes{padding:64px 28px;}
+    .hero{grid-template-columns:1fr;} .hero-left{border-right:none; border-bottom:1px solid var(--line-dark); padding:56px 28px;}
+    .hero-right img{min-height:420px;}
+    .cuts{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:768px){
+    .hamburger{display:block;}
+    .nav-links{position:absolute; top:100%; right:0; left:0; flex-direction:column; align-items:flex-start; gap:18px; background:var(--ink); border-bottom:1px solid var(--line); padding:22px 28px; display:none;}
+    .nav-links.open{display:flex;}
+    .shop-head{flex-direction:column; align-items:flex-start;} .shop-head p{text-align:left;}
+    .quotes-grid{grid-template-columns:1fr; gap:40px;} footer{padding:36px 28px;}
+  }
+  @media (max-width:560px){ .cuts{grid-template-columns:1fr;} }
+</style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="nav">
+      <a href="index.html" class="wordmark">ILLINOIS MEATS<span class="dot">.</span></a>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false" onclick="(function(b){var m=document.getElementById('menu');var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);})(this)">☰</button>
+      <nav id="menu" class="nav-links">
+        <a class="link" href="index.html">Home</a>
+        <a class="link" href="our-story.html">Our Story</a>
+        <a class="link" href="shop.html" aria-current="page">Shop</a>
+        <button class="cart" id="cartBtn" onclick="document.getElementById('shop-grid').scrollIntoView()">Cart (0)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span class="rule"></span> Family-owned · Est. 1962</div>
+      <h1>Real<br>grass-fed<br>beef.</h1>
+      <p>Raised on open prairie by one family for three generations. Shipped to your door, or picked up at the farm gate.</p>
+      <div class="hero-actions">
+        <a class="btn-ink" href="#shop-grid">Shop the cuts →</a>
+        <a class="btn-text" href="our-story.html">How we farm</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="images/tomahawk.png" alt="Grass-fed tomahawk ribeye" />
+      <div class="hero-tag">100% grass-fed<br><span>&amp; grass-finished</span></div>
+    </div>
+  </section>
+
+  <!-- CUTS -->
+  <section class="shop" id="shop-grid">
+    <div class="wrap">
+      <div class="shop-head">
+        <h2>The Cuts</h2>
+        <p>Sold by the cut or the share. Everything ships frozen, vacuum-sealed, from our farm.</p>
+      </div>
+      <div class="cuts">
+
+        <article class="cut">
+          <img class="cut-img" src="images/ribeye.png" alt="Grass-fed boneless ribeye steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Ribeye</h3><span class="price">$28 / lb</span></div>
+            <p class="cut-desc">Grass-finished · dry-aged 21 days</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <img class="cut-img" src="images/tomahawk.png" alt="Grass-fed tomahawk ribeye" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Tomahawk</h3><span class="price">$36 / lb</span></div>
+            <p class="cut-desc">Bone-in ribeye · long frenched bone</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <img class="cut-img" src="images/ny-strip.png" alt="Grass-fed New York strip steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>New York Strip</h3><span class="price">$26 / lb</span></div>
+            <p class="cut-desc">Center-cut · well-marbled</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <img class="cut-img" src="images/tbone.png" alt="Grass-fed T-bone steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>T-Bone</h3><span class="price">$30 / lb</span></div>
+            <p class="cut-desc">Strip + tenderloin · bone-in</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <img class="cut-img" src="images/porterhouse.png" alt="Grass-fed porterhouse steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Porterhouse</h3><span class="price">$34 / lb</span></div>
+            <p class="cut-desc">The big T-bone · extra tenderloin</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <img class="cut-img" src="images/tenderloin.png" alt="Grass-fed beef tenderloin filet" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Tenderloin</h3><span class="price">$42 / lb</span></div>
+            <p class="cut-desc">Center-cut · trimmed</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <img class="cut-img" src="images/sirloin.png" alt="Grass-fed top sirloin steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Top Sirloin</h3><span class="price">$22 / lb</span></div>
+            <p class="cut-desc">Lean, beefy · everyday steak</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <img class="cut-img" src="images/flank.png" alt="Grass-fed flank steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Flank</h3><span class="price">$16 / lb</span></div>
+            <p class="cut-desc">Great for grilling &amp; fajitas</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <img class="cut-img" src="images/skirt.png" alt="Grass-fed skirt steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Skirt</h3><span class="price">$17 / lb</span></div>
+            <p class="cut-desc">Rich marbling · sear hot &amp; fast</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <img class="cut-img" src="images/flat-iron.png" alt="Grass-fed flat iron steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Flat Iron</h3><span class="price">$19 / lb</span></div>
+            <p class="cut-desc">Tender shoulder cut · chef favorite</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <img class="cut-img" src="images/ribeye.png" alt="Grass-fed ground beef" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Ground Beef</h3><span class="price">$45</span></div>
+            <p class="cut-desc">85/15 · five 1-lb packs</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cut">
+          <div class="share-art">
+            <div class="s-k">The Share</div>
+            <div class="s-sub">~110 lb · curated mix</div>
+          </div>
+          <div class="cut-body">
+            <div class="cut-row"><h3>Quarter Share</h3><span class="price">$995</span></div>
+            <p class="cut-desc">~110 lb · a full freezer of curated cuts</p>
+            <button class="add" onclick="addToCart(this)">Add to cart</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="quotes">
+    <div class="wrap">
+      <div class="quotes-grid">
+        <div>
+          <div class="stars">★★★★★</div>
+          <blockquote>“The brisket alone is worth the drive. We met the family, saw the herd, and now we won't buy beef anywhere else.”</blockquote>
+          <div class="who">Theresa M. · Peoria, IL</div>
+        </div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <blockquote>“Ordered a quarter share to split with neighbors. Months of incredible dinners and we knew every cut came from one farm.”</blockquote>
+          <div class="who">Jon &amp; Aly K. · Springfield, IL</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wordmark">ILLINOIS MEATS<span class="dot" style="color:var(--tan)">.</span></div>
+    <nav class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="our-story.html">Our Story</a>
+      <a href="shop.html">Shop</a>
+    </nav>
+    <div class="tag">Knox County, Illinois · Pickup &amp; nationwide shipping</div>
+  </footer>
+
+  <script>
+    var cartCount = 0;
+    var cartBtn = document.getElementById('cartBtn');
+    function addToCart(btn){
+      cartCount++;
+      if(cartBtn) cartBtn.textContent = 'Cart (' + cartCount + ')';
+      btn.textContent = 'Added ✓'; btn.classList.add('added');
+      setTimeout(function(){ btn.textContent = 'Add to cart'; btn.classList.remove('added'); }, 1100);
+    }
+    document.querySelectorAll('#menu a').forEach(function(a){
+      a.addEventListener('click', function(){ document.getElementById('menu').classList.remove('open'); });
+    });
+  </script>
+</body>
+</html>

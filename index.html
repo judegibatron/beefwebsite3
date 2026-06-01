@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Illinois Meats — Grass-fed beef, raised by one family since 1962</title>
+<meta name="description" content="Grass-fed, rotationally grazed, humanely raised beef from one family on one Illinois prairie. Shop single cuts or a quarter share." />
+
+<!-- Direction C · Warm & Bold -->
+<!-- NOTE on pricing: Ribeye / NY Strip / Sirloin / Quarter Share prices come from the
+     design handoff. Prices for Tenderloin, T-Bone, Porterhouse, Flank, Skirt and Flat Iron
+     are reasonable PLACEHOLDERS — edit the data-price text on each card to the real numbers. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    /* palette */
+    --ink:#1c261e; --ink-deep:#141d16; --ink-soft:#26342a;
+    --cream:#f6f1e6; --paper:#ece3d2; --paper-dim:#e2d7c1;
+    --tan:#c9b486; --tan-deep:#a8915f;
+    --sage:#7d9362; --sage-deep:#5f7548;
+    --rust:#9c5a3c;
+    --line:rgba(246,241,230,0.16); --line-dark:rgba(28,38,30,0.14);
+    /* type */
+    --display:"Bodoni Moda", Georgia, serif;
+    --body:"EB Garamond", Georgia, serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:var(--body); font-size:17px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  h1,h2,h3{margin:0; font-family:var(--display); letter-spacing:-0.01em;}
+  .wrap{max-width:1440px; margin:0 auto;}
+
+  .mono{font-family:var(--mono); text-transform:uppercase;}
+  .eyebrow{font:500 14px/1 var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--sage-deep);}
+
+  /* buttons / pills */
+  .pill{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border-radius:999px; cursor:pointer; border:1px solid transparent;
+    font:500 13px/1 var(--mono); letter-spacing:0.1em; text-transform:uppercase;
+    padding:16px 32px; transition:background .15s ease, color .15s ease, transform .15s ease, border-color .15s ease;
+  }
+  .pill-ink{background:var(--ink); color:var(--cream);}
+  .pill-ink:hover{background:#0e150f;}
+  .pill-outline{background:transparent; color:var(--ink); border-color:var(--ink);}
+  .pill-outline:hover{background:var(--ink); color:var(--cream);}
+  .pill-sage{background:var(--sage-deep); color:var(--cream); padding:10px 18px;}
+  .pill-sage:hover{background:#4d6139;}
+
+  /* ---------- NAV ---------- */
+  header{position:sticky; top:0; z-index:50; background:rgba(246,241,230,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line-dark);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 52px;}
+  .wordmark{font:600 20px/1 var(--display); letter-spacing:0.04em;}
+  .nav-links{display:flex; gap:32px; align-items:center;}
+  .nav-links a.link{font:500 13px/1 var(--mono); letter-spacing:0.08em; text-transform:uppercase; color:rgba(28,38,30,0.7); transition:color .15s ease;}
+  .nav-links a.link:hover{color:var(--ink);}
+  .hamburger{display:none; background:none; border:0; cursor:pointer; padding:8px; font-size:22px; color:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:48px 52px 0; text-align:center;}
+  .hero h1{margin:22px auto 0; font:600 clamp(52px,9vw,132px)/0.86 var(--display); max-width:12ch;}
+  .hero h1 em{font-style:italic; color:var(--sage-deep);}
+  .hero p{margin:30px auto 0; font:400 21px/1.5 var(--body); color:rgba(28,38,30,0.74); max-width:560px;}
+  .hero-cta{display:flex; gap:14px; margin-top:36px; justify-content:center; flex-wrap:wrap;}
+
+  .hero-figure{position:relative; margin-top:46px;}
+  .hero-figure img{width:100%; height:clamp(240px,32vw,440px); object-fit:cover; border-radius:18px;}
+  .badge{
+    position:absolute; left:40px; top:-26px;
+    width:132px; height:132px; border-radius:50%;
+    background:var(--tan); color:var(--ink-deep);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    box-shadow:0 14px 40px rgba(20,29,22,0.3); transform:rotate(-9deg);
+  }
+  .badge .b-top{font:500 11px/1.3 var(--mono); letter-spacing:0.14em; text-transform:uppercase;}
+  .badge .b-year{font:600 30px/1 var(--display); margin-top:5px;}
+
+  /* ---------- HOW WE FARM ---------- */
+  .farm{background:var(--sage-deep); color:var(--cream); padding:92px 52px; margin-top:72px;}
+  .farm-head{display:flex; align-items:flex-end; justify-content:space-between; gap:40px; margin-bottom:48px;}
+  .farm-head h2{font:600 clamp(34px,5vw,58px)/1 var(--display);}
+  .farm-head p{margin:0; font:400 18px/1.55 var(--body); color:rgba(246,241,230,0.82); max-width:340px;}
+  .farm-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .farm-card{background:var(--cream); color:var(--ink); border-radius:16px; padding:32px 30px;}
+  .farm-card:nth-child(2){transform:translateY(-22px);}
+  .farm-num{width:38px; height:38px; border-radius:50%; background:var(--sage); color:var(--cream); display:flex; align-items:center; justify-content:center; font:600 18px/1 var(--display);}
+  .farm-card h3{margin:24px 0 12px; font:600 30px/1.05 var(--display);}
+  .farm-card p{margin:0; font:400 17px/1.55 var(--body); color:rgba(28,38,30,0.72);}
+
+  /* ---------- SHOP ---------- */
+  .shop{padding:92px 52px;}
+  .shop-head{text-align:center; margin-bottom:50px;}
+  .shop-head h2{font:600 clamp(38px,5vw,64px)/1 var(--display);}
+  .shop-head p{margin:14px 0 0; font:400 18px/1 var(--body); color:rgba(28,38,30,0.6);}
+  .cuts{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .cut{border-radius:16px; overflow:hidden; border:1px solid var(--line-dark); background:var(--cream); display:flex; flex-direction:column; transition:transform .15s ease, box-shadow .15s ease;}
+  .cut:hover{transform:translateY(-4px); box-shadow:0 16px 34px rgba(20,29,22,0.12);}
+  .cut-img{width:100%; height:200px; object-fit:cover;}
+  .cut-body{padding:22px 24px; display:flex; flex-direction:column; gap:14px; flex:1;}
+  .cut-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .cut-row h3{font:600 28px/1 var(--display);}
+  .cut-price{font:500 15px/1 var(--mono); white-space:nowrap;}
+  .add{margin-top:auto; background:var(--ink); color:var(--cream); border:0; cursor:pointer; padding:12px 0; border-radius:999px; text-align:center; font:500 12px/1 var(--mono); letter-spacing:0.1em; text-transform:uppercase; transition:background .15s ease;}
+  .add:hover{background:#0e150f;}
+  .add.added{background:var(--sage-deep);}
+
+  /* accent colors set per card */
+  .a-rust .cut-price{color:var(--rust);}
+  .a-sage .cut-price{color:var(--sage-deep);}
+  .a-tan  .cut-price{color:var(--tan-deep);}
+  .a-deep .cut-price{color:var(--sage-deep);}
+
+  /* Quarter Share feature tile (no photo — intentional) */
+  .cut.share .share-art{
+    height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:6px;
+    color:var(--cream);
+    background:
+      repeating-linear-gradient(45deg, var(--ink) 0, var(--ink) 12px, var(--ink-soft) 12px, var(--ink-soft) 24px);
+  }
+  .cut.share .share-art .s-k{font:600 30px/1 var(--display);}
+  .cut.share .share-art .s-sub{font:500 11px/1.4 var(--mono); letter-spacing:0.12em; text-transform:uppercase; color:var(--tan);}
+
+  /* ---------- TESTIMONIAL ---------- */
+  .quote{background:var(--ink); color:var(--cream); padding:104px 52px; text-align:center;}
+  .quote .stars{font:500 16px/1 var(--mono); letter-spacing:0.2em; color:var(--tan);}
+  .quote blockquote{margin:30px auto 0; font:400 italic clamp(28px,4.5vw,46px)/1.28 var(--display); max-width:920px;}
+  .quote .who{margin-top:32px; font:500 14px/1 var(--mono); letter-spacing:0.1em; text-transform:uppercase; color:rgba(246,241,230,0.6);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink-deep); color:var(--cream); padding:52px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;}
+  footer .wordmark{color:var(--cream);}
+  footer .foot-links{display:flex; gap:24px;}
+  footer .foot-links a{font:500 13px/1 var(--mono); letter-spacing:0.08em; text-transform:uppercase; color:rgba(246,241,230,0.7); transition:color .15s ease;}
+  footer .foot-links a:hover{color:var(--cream);}
+  footer .tag{font:400 13px/1 var(--mono); letter-spacing:0.08em; color:rgba(246,241,230,0.55);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1024px){
+    .nav{padding:18px 28px;}
+    .hero{padding:36px 28px 0;}
+    .farm,.shop{padding:72px 28px;}
+    .cuts{grid-template-columns:repeat(2,1fr);}
+    .farm-grid{grid-template-columns:1fr 1fr;}
+    .farm-card:nth-child(2){transform:none;}
+    .farm-card:nth-child(3){grid-column:1 / -1;}
+  }
+  @media (max-width:768px){
+    .hamburger{display:block;}
+    .nav-links{
+      position:absolute; top:100%; right:0; left:0;
+      flex-direction:column; align-items:flex-start; gap:18px;
+      background:var(--cream); border-bottom:1px solid var(--line-dark);
+      padding:22px 28px; display:none;
+    }
+    .nav-links.open{display:flex;}
+    .farm-head{flex-direction:column; align-items:flex-start; gap:18px;}
+    .farm-grid{grid-template-columns:1fr;}
+    .farm-card:nth-child(3){grid-column:auto;}
+    .quote{padding:72px 28px;}
+    footer{padding:36px 28px;}
+  }
+  @media (max-width:560px){
+    .cuts{grid-template-columns:1fr;}
+    .hero-cta{flex-direction:column;}
+    .hero-cta .pill{width:100%;}
+    .badge{left:20px; width:108px; height:108px;}
+    .badge .b-year{font-size:24px;}
+  }
+</style>
+</head>
+<body id="top">
+
+  <!-- NAV -->
+  <header>
+    <div class="nav wrap">
+      <a href="#top" class="wordmark">Illinois Meats</a>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false" onclick="(function(b){var m=document.getElementById('menu');var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);})(this)">☰</button>
+      <nav id="menu" class="nav-links">
+        <a class="link" href="index.html" aria-current="page">Home</a>
+        <a class="link" href="our-story.html">Our Story</a>
+        <a class="link" href="shop.html">Shop</a>
+        <a class="pill pill-sage" href="shop.html">Order a box</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="eyebrow">Knox County, Illinois</div>
+    <h1>Beef worth <em>knowing</em> by name.</h1>
+    <p>Grass-fed, rotationally grazed, humanely raised by one family on one prairie — for sixty years and counting.</p>
+    <div class="hero-cta">
+      <a class="pill pill-ink" href="shop.html">Shop the cuts</a>
+      <a class="pill pill-outline" href="our-story.html">Meet the family</a>
+    </div>
+    <figure class="hero-figure">
+      <img src="images/tomahawk.png" alt="Grass-fed tomahawk ribeye on a dark slate board" />
+      <div class="badge">
+        <div class="b-top">Family<br>owned<br>since</div>
+        <div class="b-year">1962</div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- HOW WE FARM -->
+  <section class="farm" id="farm">
+    <div class="wrap">
+      <div class="farm-head">
+        <h2>The way we farm<br>is the whole point.</h2>
+        <p>Good beef starts with good land. We farm so the prairie gets better every year, not worse.</p>
+      </div>
+      <div class="farm-grid">
+        <div class="farm-card">
+          <div class="farm-num">1</div>
+          <h3>Grass-fed</h3>
+          <p>Open prairie, all grass, all their lives. Never a feedlot.</p>
+        </div>
+        <div class="farm-card">
+          <div class="farm-num">2</div>
+          <h3>Rotational grazing</h3>
+          <p>Moved daily so the land — and the herd — stay healthy.</p>
+        </div>
+        <div class="farm-card">
+          <div class="farm-num">3</div>
+          <h3>Humane</h3>
+          <p>Room to roam, low stress, no added hormones. Ever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="shop-head">
+        <h2>Pick your cut</h2>
+        <p>Single cuts, or save with a quarter share.</p>
+      </div>
+      <div class="cuts">
+
+        <article class="cut a-rust">
+          <img class="cut-img" src="images/ribeye.png" alt="Grass-fed boneless ribeye steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Ribeye</h3><span class="cut-price">$28 / lb</span></div>
+            <button class="add" onclick="addToBox(this)">Add to box</button>
+          </div>
+        </article>
+
+        <article class="cut a-tan">
+          <img class="cut-img" src="images/ny-strip.png" alt="Grass-fed New York strip steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>New York Strip</h3><span class="cut-price">$26 / lb</span></div>
+            <button class="add" onclick="addToBox(this)">Add to box</button>
+          </div>
+        </article>
+
+        <article class="cut a-sage">
+          <img class="cut-img" src="images/sirloin.png" alt="Grass-fed top sirloin steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Sirloin</h3><span class="cut-price">$22 / lb</span></div>
+            <button class="add" onclick="addToBox(this)">Add to box</button>
+          </div>
+        </article>
+
+        <article class="cut a-rust">
+          <img class="cut-img" src="images/tenderloin.png" alt="Grass-fed beef tenderloin filet" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Tenderloin</h3><span class="cut-price">$38 / lb</span></div>
+            <button class="add" onclick="addToBox(this)">Add to box</button>
+          </div>
+        </article>
+
+        <article class="cut a-deep">
+          <img class="cut-img" src="images/tbone.png" alt="Grass-fed T-bone steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>T-Bone</h3><span class="cut-price">$30 / lb</span></div>
+            <button class="add" onclick="addToBox(this)">Add to box</button>
+          </div>
+        </article>
+
+        <article class="cut a-rust">
+          <img class="cut-img" src="images/porterhouse.png" alt="Grass-fed porterhouse steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Porterhouse</h3><span class="cut-price">$34 / lb</span></div>
+            <button class="add" onclick="addToBox(this)">Add to box</button>
+          </div>
+        </article>
+
+        <article class="cut a-tan">
+          <img class="cut-img" src="images/flank.png" alt="Grass-fed flank steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Flank</h3><span class="cut-price">$16 / lb</span></div>
+            <button class="add" onclick="addToBox(this)">Add to box</button>
+          </div>
+        </article>
+
+        <article class="cut a-sage">
+          <img class="cut-img" src="images/skirt.png" alt="Grass-fed skirt steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Skirt</h3><span class="cut-price">$17 / lb</span></div>
+            <button class="add" onclick="addToBox(this)">Add to box</button>
+          </div>
+        </article>
+
+        <article class="cut a-deep">
+          <img class="cut-img" src="images/flat-iron.png" alt="Grass-fed flat iron steak" />
+          <div class="cut-body">
+            <div class="cut-row"><h3>Flat Iron</h3><span class="cut-price">$19 / lb</span></div>
+            <button class="add" onclick="addToBox(this)">Add to box</button>
+          </div>
+        </article>
+
+        <article class="cut share a-deep">
+          <div class="share-art">
+            <div class="s-k">The Share</div>
+            <div class="s-sub">~110 lb · curated mix</div>
+          </div>
+          <div class="cut-body">
+            <div class="cut-row"><h3>Quarter Share</h3><span class="cut-price">$995</span></div>
+            <button class="add" onclick="addToBox(this)">Add to box</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="quote">
+    <div class="wrap">
+      <div class="stars">★★★★★</div>
+      <blockquote>“We've ordered from a dozen farms. None compare. The flavor, the care, knowing the family by name — this is what beef should be.”</blockquote>
+      <div class="who">Priya &amp; Sam L. · Chicago, IL</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wordmark">Illinois Meats</div>
+    <nav class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="our-story.html">Our Story</a>
+      <a href="shop.html">Shop</a>
+    </nav>
+    <div class="tag">Raised by the same family since 1962</div>
+  </footer>
+
+  <script>
+    // Lightweight "Add to box" — increments the nav "Order a box" count + brief confirmation.
+    var boxCount = 0;
+    var orderBtn = document.querySelector('.pill-sage');
+    function addToBox(btn){
+      boxCount++;
+      if(orderBtn) orderBtn.textContent = 'Order a box (' + boxCount + ')';
+      var original = 'Add to box';
+      btn.textContent = 'Added ✓';
+      btn.classList.add('added');
+      setTimeout(function(){ btn.textContent = original; btn.classList.remove('added'); }, 1100);
+    }
+    // Close mobile menu after tapping a link
+    document.querySelectorAll('#menu a').forEach(function(a){
+      a.addEventListener('click', function(){ document.getElementById('menu').classList.remove('open'); });
+    });
+  </script>
+</body>
+</html>

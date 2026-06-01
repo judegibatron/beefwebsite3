@@ -1,0 +1,8 @@
+# Reference-only design handoff (not part of the live site)
+_source/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
